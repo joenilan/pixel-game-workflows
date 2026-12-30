@@ -1,0 +1,13 @@
+# Preserve binary sample and editable FamiStudio project data without text transforms
+*.fms binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.py text eol=lf
+*.cs text eol=lf
