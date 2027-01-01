@@ -106,6 +106,14 @@ Export color and light as **separate sheets**. Draw color with normal blending a
 
 ---
 
+### Diagnose an opaque rectangle or a disappearing glow
+
+The lab’s [lightLayer exporter](../../kits/pixel-vfx-lab/core/index.mjs) stores intensity in RGB. Even a completely black pixel has alpha 255. On a transparent render target, adding all four channels can fill the alpha of the entire quad. That can look right over the game and fail when you composite the target later.
+
+Try a two-pixel probe with bloom, tone mapping and colour conversions disabled. Start both destination pixels at RGB (0.2, 0.2, 0.2) and alpha 0.4. Add black over one and (0.3, 0.1, 0) over the other. For a pass meant to preserve coverage, expect unchanged black-side output and (0.5, 0.3, 0.2, 0.4) on the lit side. Inspect the target alpha separately.
+
+For that specific pass in Unity, use [separate RGB and alpha blend factors](https://docs.unity3d.com/6000.0/Documentation/Manual/SL-Blend.html) with the default Add operation, `Blend One One, Zero One`. Fade the light by scaling its RGB. Changing only source alpha has no effect with these RGB factors. If the next compositor discards light outside covered pixels, keep the light separate until the final scene pass.
+
 ## 5. Motion and choreography
 
 ### Phases

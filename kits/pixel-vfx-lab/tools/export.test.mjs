@@ -25,3 +25,9 @@ for (const [id, ms, x, y] of [['fire/torch', 1000, 16, 40], ['impacts/spark-hit'
 test('scaffold names stay in one category', () => {
   for (const id of ['../test', 'a/../../b', "a/b'", '/test']) assert.throws(() => checkId(id));
 });
+
+test('light intensity lives in RGB and black still has opaque alpha', async () => {
+  const { lightLayer } = await import('../core/index.mjs');
+  const pixels = lightLayer({ w: 2, h: 1, light: [0, 0, 0, 0.5, 0.25, 1] });
+  assert.deepEqual([...pixels], [0, 0, 0, 255, 128, 64, 255, 255]);
+});

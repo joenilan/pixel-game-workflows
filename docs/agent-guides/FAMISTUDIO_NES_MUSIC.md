@@ -174,6 +174,10 @@ From the repository root run this with your own three WAV files.
 python3 kits/loop-check/check_loop.py first.wav body.wav three.wav
 ~~~
 
+For a second check, append `--compare-pcm`. The [loop checker](../../kits/loop-check/README.md) can locate a mismatched take even when all the durations agree. Use the same mix, channel layout and export settings. [FamiStudio’s export options](https://famistudio.org/doc/export/) include separate intro output and a loop count.
+
+If the first body matches but subsequent passes diverge, listen around the first differing frame. Check for a sustained note or echo crossing the wrap. A continuous render can carry that sound into the next pass while a player repeating a fixed buffer cannot. Compare both behaviours before trimming. Exact repetition alone says nothing about how musical the transition feels.
+
 For these numbers the first file plays from zero, reaches the body at 0.5 s and wraps at 2.5 s. In [Web Audio](https://www.w3.org/TR/webaudio-1.0/#looping), the loop end is exclusive. Use the measured seconds for the decoded buffer and check its actual duration. This example assumes a ready AudioContext, a decoded first-pass buffer and a mixer gain node.
 
 ~~~js

@@ -43,3 +43,23 @@ class LoopTest(unittest.TestCase):
         body.write_bytes(body.read_bytes()[:-1])
         with self.assertRaisesRegex(ValueError, "truncated"):
             measure(body, body, self.fixture("three", 300))
+
+    def test_same_duration_different_take(self):
+        first = self.fixture("first", 9005)
+        body = self.fixture("body", 9000)
+        three = self.fixture("three", 27005)
+        data = bytearray(three.read_bytes())
+        # Perturb only the right channel, including a frame past the chunk boundary.
+        for frame in (2, 5 + 1, 5 + 9000 + 8193):
+            data[len(data) - (27005 - frame) * 4 + 2] = 1
+        three.write_bytes(data)
+        self.assertNotIn("first_different_frame", measure(first, body, three))
+        result = measure(first, body, three, compare_pcm=True)
+        self.assertEqual(result["first_different_frame"], {
+            "intro": 2, "first_body": 1, "standalone_vs_bodies": [1, 8193, None]})
+
+    def test_exact_no_intro(self):
+        body = self.fixture("body", 10)
+        result = measure(body, body, self.fixture("three", 30), compare_pcm=True)
+        self.assertEqual(result["first_different_frame"], {
+            "intro": None, "first_body": None, "standalone_vs_bodies": [None] * 3})

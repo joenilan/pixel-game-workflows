@@ -42,6 +42,12 @@ For [Godot SpriteFrames](https://docs.godotengine.org/en/stable/classes/class_sp
 
 If a render step advances from 230 to 280 ms, it crossed contact. Dispatch the presentation cue once when `previous_ms < 250 <= current_ms`. An equality check can skip the cue. Handle an initial cue at zero on entry and split a wrapped interval at the loop boundary. Decide separately whether scrubbing should play sound.
 
+### Check a speed change during the lift
+
+Repeat the courier test at 1.5×. The 250 ms contact now falls at about 166.7 ms of wall time and the action ends at 400 ms. If the parcel still lands at 250 ms, the cue probably runs on an independent timer. [Godot’s frame duration formula](https://docs.godotengine.org/en/stable/classes/class_spriteframes.html#class-spriteframes-method-get-frame-duration) accounts for playback speed.
+
+Now play the first 100 ms at 1×, pause for 80 ms, then resume at 1.5×. The remaining 150 ms of clip time takes 100 ms, so contact should occur at **280 ms** on the wall clock. Log the clip time before and after each update. In forward playback, advance it by elapsed time times the speed for that interval, splitting updates at speed changes. Fire contact once on crossing 250 ms of clip time. Check that pausing on contact and resuming cannot fire it twice.
+
 ## 4. Diagnose a walk on the same character
 
 Use a different test for locomotion. Mark each stance from first contact to toe-off, then advance the ground beneath the character. At 48 source pixels per second, 125 ms of stance covers 6 pixels. For a planted foot the local sole moves 6 pixels opposite the travel. Compare the first and last supported positions, allowing for pixel rounding.

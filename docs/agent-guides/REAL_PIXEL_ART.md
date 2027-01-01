@@ -511,6 +511,14 @@ Flip a 24-pixel-wide source and the boot moves to x = 23 − 7 = 16. For a trimm
 
 ---
 
+### When a portrait looks fine in the PNG and wrong in the game
+
+Test the visible opening after labels and trim. A 112 × 96 bust in a 460 × 214 window fits at **2×**. The sprite occupies 224 × 192 pixels. Place its upper left at (118, 22) to centre it horizontally and seat its shoulders on the bottom edge. A source landmark at (54, 36) now begins at (226, 94). Check that landmark in a capture alongside the outside contour.
+
+If the portrait is too small, first try a different pose or crop. Stretching the whole bust to the opening would make one source pixel about 4.11 pixels wide and 2.23 high. Even point sampling leaves that distortion. Give the scenery and character separate rectangles if they need different scaling.
+
+Move the camera one source pixel, then resize the window by one display pixel. If individual columns change width, inspect the final destination rectangle and UI scaling. If the whole character shifts relative to the backdrop, inspect their anchors and rounding. In Unity compare the [URP Pixel Perfect Camera settings](https://docs.unity3d.com/6000.0/Documentation/Manual/urp/2d-pixelperfect-ref.html) with the actual draw path. A screen-space portrait can bypass the world camera altogether.
+
 ## 14. The first benchmark: quality before quantity
 
 Do not mass-produce a roster immediately.
