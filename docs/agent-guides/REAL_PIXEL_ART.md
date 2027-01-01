@@ -15,13 +15,13 @@ This is not a prohibition on AI-generated concept art. Concept art can inspire s
 ~~~text
 Inspect the game and its existing art
   ↓
-Write a project-specific art bible
+Record the existing style and the exact problem to fix (§11) before changing a design
   ↓
 Choose source pixel size, palette and data representation
   ↓
-Author one excellent static silhouette and sprite (2-4 drafts if the direction is open)
+Choose one-shot or exploratory work (§11) before drawing
   ↓
-Render it, OPEN the image, name the worst problem, fix it, repeat
+Author and inspect one sprite. In one-shot mode correct visible conflicts in place and recheck. In exploration compare revisions.
   ↓
 Validate structure and review at actual gameplay size
   ↓
@@ -350,6 +350,16 @@ Apply pixel discipline beyond characters:
 
 Generated environments should use **authored shape grammars and palette rules**, not just random pixels. Large-scale procedural layouts can coexist with carefully authored local art recipes.
 
+### Review a collection without losing track of the brief
+
+Before a catalogue pass, make one row per product with separate columns for artwork, controls, packaged output and evidence. Follow the runtime from the scene to its inputs. Look for source images, atlas generators, arrays that encode figures, material textures generated in code and shapes drawn by an interface. A palette lookup or an antialiased label may be unrelated to native pixel art. Record why an area is out of scope.
+
+For each product write one sentence about the player's main action. Compare the controls side by side at equal scale, first with labels covered. If two unrelated actions use the same dial, try drawing the quantity each one actually measures. A countdown can unwind around a face. A population limit can show occupied spaces beside the total dispatched. Keep the distinguishing information legible without colour. Reserve hover and press feedback for working controls and test a point near the visible edge of each shaped button.
+
+For a roster, check the full row of silhouettes after the individual checks. Test each frame or variant in its real slot, including the busiest backdrop. A contact sheet may hide a wrong sprite index, a stale export or a drawing routine that scales the art twice. For animation, preserve contact cues and compare the same events in the same action.
+
+Freeze the immediately preceding scene before changing it. Preserve the original baseline separately. Rebuild affected outputs and verify them in a clean consumer. Record an example, a cover change, a working demo and a rebuilt package separately. A sample proves the technique only for that sample.
+
 ### Test a small terrain patch before expanding the set
 
 1. Repeat a single tile in a 5×5 patch. Pan across it at gameplay scale. Look for seams, stripes and memorable details recurring at regular intervals.
@@ -403,14 +413,47 @@ A useful **review sheet** for one sprite or animation contains, side by side:
 4. a zoomed (4–8×) copy for diagnosing individual pixels
 5. the **previous revision** next to the current one, so the change can be judged
 
-Then follow the loop:
+### Revising an existing sprite
+
+**Start with the original at 1×.** Write down what works, what specific problem needs correcting, and which features must stay recognisable. A request to improve a sprite does not by itself ask for a different character design. Preserve its intended style, including exaggeration, large eyes, stubby legs, bold outlines, luminous accents and squash where those give the design its appeal. Apply anatomy to the way the joints move within those proportions.
+
+1. Point to the original image and name three identity cues. Include the dominant colour and its area, the relative sizes of the major shapes, and a facial feature, marking or prop. A bright colour occupying a third of a body has a different effect from the same colour used for a few highlights.
+2. State the intended correction in observable terms. For a paw that slides during a planted pose, correct its contact and timing first. Keep the torso, face, tail and colour clusters intact. If the brief explicitly calls for a restyle, list which cues change and which still matter.
+3. Work from the existing editable source. Put equivalent frames on the same ground line and background at gameplay size. Inspect full colour first. Cover names and ask whether the expression, energy, apparent weight and personality survived. Then inspect the silhouette and values. A sprite can be recognisable in silhouette and still look worse in colour.
+4. If the revision fixes a defect but loses a strength, restore the strong parts and isolate the fix. When the original still reads better, retain it. Record the reason before applying a change to another character.
+
+**Worked check.** A squat, bright woodland animal has a large brush, broad cream cheek and bright orange flank. A proposed run cycle makes the legs easier to follow, but the brush becomes a thin stripe, the cheek vanishes and the flank turns brown. The feet are improved. Keep those contact keys and restore the original masses and colour placement. Do this on one character before touching the roster.
+
+The [sprite comparison tool](../../kits/sprite-review/) reports visible area, colour usage and bounds for matched cells. Use it to find changes worth inspecting. It cannot judge the expression, pose or appeal. Never optimise a sprite just to hit a number.
+
+### One-shot artwork
+
+When the brief asks for one shot or the design is settled, make the design decisions before drawing. Produce one editable candidate. Multiple views of the same pixels are fine. Keep any existing version intact.
+
+For an existing subject, complete the identity check above first. Write a short plan using these questions. Each answer should name a visible decision.
+
+1. **What reads first?** Name the subject’s role, its identifying outer shape, and where the eye should land. Reserve the strongest small contrast for that focal point. Keep secondary trim quieter. A bright collar can steal attention from a face.
+2. **What must stay clear?** Mark the visible crop, attachment points and any neighbouring shapes that might merge. Leave a deliberate gap or overlap. A scarf kissing a crown tip can read as another horn. Separate a tool from a hand with a value change where a gap would break the grip.
+3. **Where does the weight sit?** Give one side a reason to differ. A raised shield can hide a shoulder, a branch can lean under fruit, a dent can interrupt a rim. Preserve intentional symmetry in objects that rely on it. Avoid scattering chips everywhere. If the crown identifies a ruler, a pointed shoulder guard can repeat its outline and compete with it. Give secondary forms a lower or broader profile when that happens.
+4. **How do materials turn?** Pick a light direction. Block shadow, midtone and light before accents. Use a short hard reflection along a metal bevel, a wide uninterrupted fold on cloth, and a small bright core inside a dark socket for emitted light. Break parallel outline bands at a plane change.
+5. **What stays fixed?** Specify the original colour roles, silhouette masses, facial features, palette budget, source dimensions, scale, reference landmark, pivot and background. When revising a design, use the immediately preceding approved or supplied version for comparison. Match framing and scale.
+
+After drawing, open the native, silhouette, grayscale and in-context views. Check that the identifying shape survives the silhouette and the focal point survives grayscale. One shot means one delivered design. If you see a conflict with the brief, correct it in the editable source before delivery. Preserve the approved landmarks. Re-export and inspect all four views again. If the fix requires changing a locked constraint, explain the tradeoff and ask first.
+
+For a quick check, cover the identifying feature in the silhouette. Does a secondary shape still suggest the same feature in the wrong place? If so, simplify its contour. For example, flatten a second set of spikes into one broad bevel and check the outline again at 1×. Changing the colour alone cannot resolve a silhouette conflict.
+
+For example, a smith carrying a bell might read through a broad bell lip, a single open space below the handle, a low carrying shoulder and a short glint along the lip. A secondary strap stays darker and unbroken. Reuse the decisions behind this example, not its costume or palette.
+
+### Exploratory artwork
+
+When the brief calls for alternatives or iteration, follow the loop:
 
 ~~~text
 render review sheet -> open it -> write down the single WORST problem
   -> fix only that -> render again -> compare before/after -> repeat
 ~~~
 
-- **Three rounds minimum** for anything that matters. The first pass is rarely the good one.
+- **Three rounds minimum** when using the full iterative workflow. The first pass is rarely the good one.
 - When the direction is open, make **2–4 genuinely different drafts** (different silhouettes or poses, not different seeds). Put them in one comparison image and choose one before polishing.
 - Say what you looked at and what is still weak. "Validator passes" is not a review.
 - The human sets the bar. Show them the sheet, ask specific questions ("does the hood read at 1×?"), and treat their eye as the approval gate.
@@ -515,13 +558,15 @@ Flip a 24-pixel-wide source and the boot moves to x = 23 − 7 = 16. For a trimm
 
 Test the visible opening after labels and trim. A 112 × 96 bust in a 460 × 214 window fits at **2×**. The sprite occupies 224 × 192 pixels. Place its upper left at (118, 22) to centre it horizontally and seat its shoulders on the bottom edge. A source landmark at (54, 36) now begins at (226, 94). Check that landmark in a capture alongside the outside contour.
 
+For an unlit, untinted HUD, test the actual game frame as well as the mockup. At 2×, each opaque source pixel should cover a solid 2 × 2 block starting at (left + 2x, top + 2y) in screen coordinates. Compare all four samples. Skip transparent pixels over scenery. With lighting or colour conversion, check the block edges and expected transformed colours. For a local correction, compare the two portrait openings with the same scenery and flag differences outside the intended edit. Exclude moving scenery and live counters from that comparison.
+
 If the portrait is too small, first try a different pose or crop. Stretching the whole bust to the opening would make one source pixel about 4.11 pixels wide and 2.23 high. Even point sampling leaves that distortion. Give the scenery and character separate rectangles if they need different scaling.
 
 Move the camera one source pixel, then resize the window by one display pixel. If individual columns change width, inspect the final destination rectangle and UI scaling. If the whole character shifts relative to the backdrop, inspect their anchors and rounding. In Unity compare the [URP Pixel Perfect Camera settings](https://docs.unity3d.com/6000.0/Documentation/Manual/urp/2d-pixelperfect-ref.html) with the actual draw path. A screen-space portrait can bypass the world camera altogether.
 
 ## 14. The first benchmark: quality before quantity
 
-Do not mass-produce a roster immediately.
+Do not mass-produce a roster immediately. A one-shot brief means one finished candidate for each requested design. A change of style still needs a representative comparison before rollout. A technically valid export and a completed checklist do not establish that the art improved.
 
 Choose **one representative humanoid** and **one creature, prop or relevant nonhuman subject** from the actual game.
 
@@ -551,13 +596,13 @@ For every new art task:
 
 1. **Read the game art bible** and relevant existing character/creature/source family.
 2. Inspect approved palette, bounds, anchors, layering, animation and export conventions.
-3. Describe the role and distinctive silhouette in a few sentences.
+3. Choose the mode in §11. Record the role, focal point, possible overlaps, weight, material cues and fixed landmarks.
 4. Select source dimensions based on gameplay scale.
 5. Author *one primary static pose* on the source pixel grid.
 6. Validate and render it at native size plus enlarged audit, then **open the rendered image** and judge it (§11 review loop).
-7. Improve silhouette, negative space, clusters, value, palette, outline and anatomy, fixing the worst problem each round and re-rendering. Do at least three rounds.
+7. In one-shot mode, correct failed checks in place, recheck and report any unresolved constraint. In exploratory mode, apply the review loop in §11.
 8. Seek visual approval or explicitly mark it as pending; do not imply that tests mean artistic sign-off.
-9. Author remaining facings; avoid invalid mirroring.
+9. For a single static request, deliver the editable source, lossless export, review views and reproduction steps, then stop here. For a commissioned set, author remaining facings; avoid invalid mirroring.
 10. Build idle/locomotion and required actions with stable anchors.
 11. Run frame/identity/style validators and compare animated playback.
 12. Export proper sheets/atlases/engine resources and inspect in the actual game.
@@ -565,7 +610,24 @@ For every new art task:
 
 **Do not generate dozens of new sprites from an unapproved first sprite.**
 
-### Example request
+### One-shot brief to copy
+
+~~~text
+Make one editable [subject] for [scene] at [width × height] source pixels.
+For revisions, identify the original's strengths and the exact problem first.
+Keep the original proportions, expression, vibrant or subdued colour balance,
+palette, pivot and framing unless the brief explicitly requests a change.
+Before drawing, name the defining silhouette, the focal point, the most
+likely overlap, the source of weight and the light response of each material.
+Draw one candidate. Show that same art at 1×, as a silhouette, in grayscale
+and at gameplay size. If I supplied a prior pass, put it beside the new one
+at the same scale. Fix obvious conflicts in the same source and inspect all four views again
+before delivery. Check that the strongest original features survived in full
+colour. Keep the original if your change makes it worse. Report any unresolved constraint.
+Return the source, transparent PNG and steps to reproduce the views.
+~~~
+
+### Exploratory example
 
 "Create a new necromancer enemy."
 

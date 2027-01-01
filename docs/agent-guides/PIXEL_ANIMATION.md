@@ -4,6 +4,8 @@ Start with one action that has a clear contact. Try a courier setting a parcel d
 
 For the character itself, start with [the pixel art guide](REAL_PIXEL_ART.md). For a puff of dust on landing, use [the effects guide](PIXEL_ART_VFX.md).
 
+When improving an existing motion, start from its approved key poses. Compare the same event at the same scale and check the face, dominant colour areas and relative sizes of body parts. Fix the foot, hand or timing that actually fails. Preserve deliberate exaggeration and the original character design. See [revising an existing sprite](REAL_PIXEL_ART.md#revising-an-existing-sprite).
+
 ## 1. Block the change of weight
 
 Draw the standing pose and the pose where the parcel touches the floor. Keep both on one untrimmed canvas. Mark the ground, the supporting foot, the parcel's bottom edge and each hand. Hide the clothing layers and check that the torso leans over the load and the knees take its weight.

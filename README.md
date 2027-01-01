@@ -31,7 +31,11 @@ The [effects lab](kits/pixel-vfx-lab/) includes the source, a draft generator, c
 
 ## Use these with a coding agent
 
-Give the agent [the relevant guide](docs/agent-guides/) and a scene from your project. If you copy the guides into another repo, keep the folder layout for any kits you use. Add the relevant lines from [AGENTS.md](AGENTS.md) to your own project instructions.
+For revisions, [preserve the character’s identity](docs/agent-guides/REAL_PIXEL_ART.md#revising-an-existing-sprite). The [sprite comparison tool](kits/sprite-review/) can flag changes in visible area, colour and silhouette bounds before a roster rollout.
+
+For one finished pixel-art candidate, ask for the [one-shot workflow](docs/agent-guides/REAL_PIXEL_ART.md#one-shot-artwork). Have the agent plan silhouette, focal point, weight, material and scale before drawing. Have the agent fix any visible conflicts and recheck the same sprite before delivery. Ask for the same sprite at 1×, in silhouette, in grayscale and in the scene.
+
+For exploration, give the agent [the relevant guide](docs/agent-guides/) and a scene from your project. If you copy the guides into another repo, keep the folder layout for any kits you use. Add the relevant lines from [AGENTS.md](AGENTS.md) to your own project instructions.
 
 ~~~text
 Read the guide for this task and our project's art or audio direction.
